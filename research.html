@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research · Parth Shinde</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Research by Parth Shinde: RefCompose and Indic in-image translation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('ps-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="index.html">parth<span>.</span>shinde</a>
+<nav class="nav" aria-label="Pages"><a href="index.html">Home</a>
+<a href="research.html" aria-current="page">Research</a>
+<a href="projects.html">Projects</a>
+<a href="experience.html">Experience</a>
+<button class="theme" type="button" id="theme-toggle">Dark mode</button></nav>
+</div></header>
+<main class="wrap">
+
+<div class="page-head">
+  <p class="label">Research</p>
+  <h1>Papers and ongoing research</h1>
+  <p class="sub">Newest first.</p>
+</div>
+
+<section>
+  <p class="year">2026</p>
+
+  <article class="pub">
+    <div class="badge"><b>Ongoing</b>Dual Degree project<br>Bodhan AI</div>
+    <div class="body">
+      <h3>Indic in-image translation: render, then harmonise</h3>
+      <p class="authors"><b>Parth Shinde</b>, with Prof. Mitesh Khapra (IIT Madras) and the Bodhan AI vision team</p>
+      <p>Translates the text inside images (textbook figures, diagrams, scanned pages) across the 22 scheduled Indian languages while keeping the layout. Code renders the translated text with correct Indic shaping into a glyph image, and a diffusion editor with a LoRA blends it into busy backgrounds. Only the LoRA is trained.</p>
+      <div class="pipeline" aria-label="Pipeline">
+        <span>source page</span><i>→</i><span>Indic OCR</span><i>→</i><span>translate</span><i>→</i><span>HarfBuzz glyph image</span><i>→</i><span>FLUX.2 klein 4B + LoRA</span><i>→</i><span>OCR check</span>
+      </div>
+      <div class="btns"><a class="btn small" href="https://app.notion.com/p/Indic-In-Image-Translation-41857c2216b781448653ca208671693f?source=copy_link">Project notes</a></div>
+      <details class="more"><summary>Pilot results</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Kaggle pilot (synthetic data, 256 px)</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Hindi character error: with glyph image / without / OCR floor</td><td class="num">0.04 / 0.94 / 0.10</td></tr>
+            <tr><td>Failed text regions on 120 new examples, incl. 6 unseen scripts</td><td class="num">4 of 155</td></tr>
+            <tr><td>Training cost</td><td class="num">66 min, one T4, 23.6M LoRA params</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:8px">Next: real scans, 512 px and full pages, and a blind test against plain erase-and-paste.</p>
+      </details>
+    </div>
+  </article>
+
+  <article class="pub">
+    <div class="badge"><b>Workshop paper</b>ECCV 2026<br>AI4VA</div>
+    <div class="body">
+      <h3>RefCompose: Multi-Reference Image Generation using advanced LoRA-Conditioned Diffusion Models</h3>
+      <p class="authors">Sai Sri Teja Kuppa, <b>Parth Shinde</b>, Priyadharsan Balaji S, Jinka Harshavardhan, Sriprabha Ramanarayanan</p>
+      <p class="venue">ECCV 2026 Workshop on AI for Visual Arts (AI4VA)</p>
+      <p>Generates one image in which several reference subjects keep their identity and sit where a layout puts them, in a single forward pass. A frozen FLUX.2 Dev is conditioned by two rank-32 LoRAs, one on a depth map and one on a canvas with the references pasted in place, so memory stays constant as references are added.</p>
+      <div class="btns">
+        <a class="btn small" href="https://arxiv.org/abs/2609.32389">Paper</a>
+        <a class="btn small" href="https://arxiv.org/pdf/2609.32389">PDF</a>
+      </div>
+      <details class="more"><summary>Results</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Dense-layout test</th><th>RefCompose</th><th>UNO / XVerse</th></tr></thead>
+          <tbody>
+            <tr><td>DINO identity similarity</td><td class="num">0.971</td><td>—</td></tr>
+            <tr><td>Spatial accuracy</td><td class="num">0.922</td><td>—</td></tr>
+            <tr><td>Peak memory, 6 references</td><td class="num">~69 GB</td><td>Out of memory</td></tr>
+            <tr><td>Text alignment (CLIP-T)</td><td class="num">0.329</td><td class="num">0.329 (UNO)</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <details class="more"><summary>My contribution</summary>
+        <p>I chose the final architecture after several earlier approaches failed (XVerse and UNO style token conditioning, InstanceAssemble layout attention, dual-pathway fusion, GRPO and VLM-planned layouts), and built the ~50k-sample training set.</p>
+      </details>
+      <details class="more"><summary>BibTeX</summary>
+        <pre class="bib" id="bib-refcompose">@article{kuppa2026refcompose,
+  title   = {RefCompose: Multi-Reference Image Generation using advanced
+             LoRA-Conditioned Diffusion Models},
+  author  = {Kuppa, Sai Sri Teja and Shinde, Parth and Balaji S, Priyadharsan
+             and Harshavardhan, Jinka and Ramanarayanan, Sriprabha},
+  journal = {arXiv preprint arXiv:2609.32389},
+  year    = {2026}
+}</pre>
+        <div class="btns" style="margin-top:8px"><button class="btn small" type="button" data-copy="bib-refcompose">Copy BibTeX</button></div>
+      </details>
+    </div>
+  </article>
+</section>
+
+</main>
+<footer><div class="wrap"><span>Parth Shinde · IIT Madras</span><span><a href="https://github.com/parths12">GitHub</a></span></div></footer>
+<script src="script.js"></script>
+</body>
+</html>

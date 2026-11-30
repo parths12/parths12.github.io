@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · Parth Shinde</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Projects by Parth Shinde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('ps-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="index.html">parth<span>.</span>shinde</a>
+<nav class="nav" aria-label="Pages"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="experience.html">Experience</a>
+<button class="theme" type="button" id="theme-toggle">Dark mode</button></nav>
+</div></header>
+<main class="wrap">
+
+<div class="page-head">
+  <p class="label">Projects</p>
+  <h1>Projects</h1>
+  <p class="sub">Filter by area.</p>
+</div>
+<section>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="genai" aria-pressed="false">Generative AI</button>
+    <button type="button" data-filter="forecasting" aria-pressed="false">Forecasting and estimation</button>
+    <button type="button" data-filter="systems" aria-pressed="false">Systems and signals</button>
+    <button type="button" data-filter="classic" aria-pressed="false">Classic ML</button>
+  </div>
+  <div class="grid">
+<article class="card" data-tags="genai">
+  <div class="top"><h3>Text-to-image training stack</h3><span class="when">EROS GenAI · 2025–26</span></div>
+  <p>Streaming data from seven datasets with precomputed latents, a Qwen2.5-VL captioning service on vLLM, custom MMDiT and PixArt backbones with RoPE, LoRA fine-tunes of PixArt, SANA and Flux, and GRPO with an ArcFace identity reward.</p>
+  <div class="tags"><span>PyTorch</span><span>MosaicML</span><span>vLLM</span><span>GRPO</span></div>
+  <div class="btns"><a class="btn small" href="https://github.com/parths12/diffusion_work">Code</a></div>
+</article>
+<article class="card" data-tags="genai">
+  <div class="top"><h3>Text to 3D movie sets</h3><span class="when">EROS GenAI · 2026</span></div>
+  <p>A resumable four-model pipeline, from text to panorama (PanoDiff) to room mesh (HunyuanWorld 2.0) to props (Trellis 2.0) to GLB, producing rooms and props CG artists open directly.</p>
+  <div class="tags"><span>PanoDiff</span><span>HunyuanWorld</span><span>Trellis</span><span>3D</span></div>
+  
+</article>
+<article class="card" data-tags="forecasting">
+  <div class="top"><h3>Vehicle speed forecasting</h3><span class="when">Prof. Atriya Biswas · 2024–25</span></div>
+  <p>An iTransformer reads 60 s of surrounding traffic (26 features) and predicts speed 20 s ahead. Trained on SUMO, tested on real NGSIM data, with a mean-and-variance output for uncertainty.</p>
+  <div class="tags"><span>iTransformer</span><span>SUMO</span><span>NGSIM</span></div>
+  <div class="btns"><a class="btn small" href="https://github.com/parths12/velocity_project">Code</a></div>
+</article>
+<article class="card" data-tags="forecasting">
+  <div class="top"><h3>Battery state of charge and health</h3><span class="when">Prof. Atriya Biswas · 2024</span></div>
+  <p>An Unscented Kalman Filter over a thermal equivalent-circuit model, and a Transformer for long charge cycles on NASA and Panasonic cells (MSE 0.065 vs 2.19 for an LSTM).</p>
+  <div class="tags"><span>UKF</span><span>Transformer</span><span>BMS</span></div>
+  
+</article>
+<article class="card" data-tags="forecasting">
+  <div class="top"><h3>Battery pack health</h3><span class="when">Prof. R. Jayaganthan</span></div>
+  <p>A frozen generative model with two LoRA streams (physics priors and sparse sensor signals) to spot a failing cell early. Packs of any size share one fixed-size canvas, and an ESP32 rig injects real faults.</p>
+  <div class="tags"><span>LoRA</span><span>anomaly detection</span><span>ESP32</span></div>
+  
+</article>
+<article class="card" data-tags="systems">
+  <div class="top"><h3>GoldenLink crash detection</h3><span class="when">Course project · 2026</span></div>
+  <p>A phone-accelerometer detector for two-wheeler falls built on physics-based thresholds, stress-tested across sampling rates, sensor noise and phone mount angles.</p>
+  <div class="tags"><span>signal processing</span><span>sensors</span><span>JavaScript</span></div>
+  <div class="btns"><a class="btn small" href="https://github.com/parths12/road_safety">Code</a></div>
+</article>
+<article class="card" data-tags="systems">
+  <div class="top"><h3>Number plate reader</h3><span class="when">Self project · 2024</span></div>
+  <p>YOLOv8 detection, SORT tracking and EasyOCR on traffic video.</p>
+  <div class="tags"><span>YOLOv8</span><span>SORT</span><span>OCR</span></div>
+  <div class="btns"><a class="btn small" href="https://github.com/parths12/Car-Number-plate-detection">Code</a></div>
+</article>
+<article class="card" data-tags="systems">
+  <div class="top"><h3>Vehicle dynamics</h3><span class="when">Course project</span></div>
+  <p>Half-car and quarter-car suspension models in Simscape Multibody, and ABS wheel-slip control in Simulink across road friction levels.</p>
+  <div class="tags"><span>Simulink</span><span>Simscape</span><span>control</span></div>
+  
+</article>
+<article class="card" data-tags="classic">
+  <div class="top"><h3>Earlier ML projects</h3><span class="when">2023–24</span></div>
+  <p>Churn prediction for streaming subscribers, Mumbai house price models in a web app, and a content-based movie recommender.</p>
+  <div class="tags"><span>tabular ML</span><span>scikit-learn</span><span>recommendation</span></div>
+  <div class="btns"><a class="btn small" href="https://github.com/parths12/Churn-Prediction-Model">Churn</a><a class="btn small" href="https://github.com/parths12/mumbai_home_price">House prices</a><a class="btn small" href="https://github.com/parths12/Movie-recommender-system">Recommender</a></div>
+</article>
+  </div>
+  <p class="empty" hidden>No projects in this area.</p>
+</section>
+
+</main>
+<footer><div class="wrap"><span>Parth Shinde · IIT Madras</span><span><a href="https://github.com/parths12">GitHub</a></span></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
