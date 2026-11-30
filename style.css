@@ -3,15 +3,11 @@
 :root{
   --bg:#f3f5f6; --surface:#ffffff; --raised:#eef2f4; --fg:#14212b; --muted:#566571; --line:#d9e0e4;
   --accent:#0d6b86; --accent-soft:#e1eff3; --warm:#8a5a00; --warm-soft:#faf0db;
+  color-scheme:light;
   --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e151a; --surface:#141e25; --raised:#1a262e; --fg:#e5ecf0; --muted:#98a9b4; --line:#24323b;
-  --accent:#5cc1dc; --accent-soft:#15303a; --warm:#f0be63; --warm-soft:#2f250f; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e151a; --surface:#141e25; --raised:#1a262e; --fg:#e5ecf0; --muted:#98a9b4; --line:#24323b;
-  --accent:#5cc1dc; --accent-soft:#15303a; --warm:#f0be63; --warm-soft:#2f250f; color-scheme:dark}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -119,9 +115,9 @@ tr:last-child td{border-bottom:0}
 .empty{color:var(--muted)}
 /* experience timeline */
 .timeline{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
-.timeline li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
-.timeline li:last-child{border-bottom:0}
-@media (max-width:560px){.timeline li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.timeline > li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.timeline > li:last-child{border-bottom:0}
+@media (max-width:560px){.timeline > li{grid-template-columns:minmax(0,1fr);gap:4px}}
 .timeline time{font:500 .8rem/1.6 var(--mono);color:var(--muted)}
 .timeline .what{display:grid;gap:6px;min-width:0}
 .timeline .what p{color:var(--muted);font-size:.94rem}

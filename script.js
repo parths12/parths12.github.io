@@ -1,13 +1,5 @@
 
 (function(){
-  var root=document.documentElement;
-  function saved(){try{return localStorage.getItem('ps-theme')}catch(e){return null}}
-  var s=saved(); if(s==='dark'||s==='light') root.setAttribute('data-theme',s);
-  function current(){var t=root.getAttribute('data-theme'); if(t) return t; return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
-  function label(b){b.textContent=current()==='dark'?'Light mode':'Dark mode'}
-  document.querySelectorAll('.theme').forEach(function(b){label(b);b.addEventListener('click',function(){
-    var n=current()==='dark'?'light':'dark'; root.setAttribute('data-theme',n);
-    try{localStorage.setItem('ps-theme',n)}catch(e){} label(b);})});
   // project filters
   var fb=document.querySelectorAll('.filters button'), cards=document.querySelectorAll('.card[data-tags]'), empty=document.querySelector('.empty');
   fb.forEach(function(b){b.addEventListener('click',function(){
